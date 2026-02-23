@@ -252,7 +252,7 @@ CWD="$(echo "$INPUT" | jq -r '.cwd // empty')"
 
 # This example logs only metadata, not the full prompt, to avoid storing
 # potentially sensitive data. Adjust to match your organization’s needs.
-LOG_DIR=".github/hooks/logs"
+LOG_DIR="./logs"
 mkdir -p "$LOG_DIR"
 chmod 700 "$LOG_DIR"
 
@@ -356,7 +356,7 @@ INPUT="$(cat)"
 TOOL_NAME="$(echo "$INPUT" | jq -r '.toolName // empty')"
 TOOL_ARGS_RAW="$(echo "$INPUT" | jq -r '.toolArgs // empty')"  # JSON string
 
-LOG_DIR=".github/hooks/logs"
+LOG_DIR="./logs"
 mkdir -p "$LOG_DIR"
 
 # Example redaction logic.
